@@ -47,7 +47,25 @@ Under the hood: **Google Gemini** (free) by default, with optional **DeepSeek** 
 
 ## 🚀 Quick Start
 
-> **Prerequisites:** [Python 3.10+](https://python.org) (check **"Add to PATH"** during install on Windows).
+> **Prerequisites:** [Python 3.10+](https://python.org) (check **"Add to PATH"** during install on Windows) and [Git](https://git-scm.com/downloads).
+
+### ⚡ One-command install (Windows)
+
+Copy **one line** into PowerShell and press Enter — it clones the repo, asks for your
+tokens, installs everything and launches the bot:
+
+```powershell
+git clone https://github.com/Nemomenor/your-first-ai.git; cd your-first-ai; .\setup.ps1
+```
+
+> If PowerShell blocks scripts, allow them once for your user:
+> `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`
+
+The script walks you through it: it creates `.env`, asks for `BOT_TOKEN`, `ADMIN_ID`
+and `GEMINI_API_KEY` (paste each and press Enter), installs dependencies into a
+`.venv` and starts the bot. That's the whole setup — no manual steps.
+
+### 🪜 Or step by step
 
 ### 1. Get a Telegram token
 
@@ -165,6 +183,7 @@ bot.py            Telegram glue and commands
 agent.py          the brain: model + tools + agent loop
 requirements.txt  dependencies
 .env.example      config template (copy to .env)
+setup.ps1         one-command installer (Windows)
 start.bat / .sh   one-click launchers
 memory.md         long-term memory (created automatically)
 history.json      conversation history (created automatically)
