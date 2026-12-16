@@ -1,85 +1,103 @@
-# 🤖 Твой первый ИИ
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.10+">
+  <img src="https://img.shields.io/badge/Model-Gemini-4285F4?style=for-the-badge&logo=googlegemini&logoColor=white" alt="Gemini">
+  <img src="https://img.shields.io/badge/Telegram-Bot-26A5E4?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram Bot">
+  <img src="https://img.shields.io/badge/License-MIT-brightgreen?style=for-the-badge" alt="MIT License">
+</p>
 
-Минимальный Telegram-бот, который ты можешь **завести за 10 минут** и дать друзьям.
-Это не просто чат-бот: он умеет **действовать** — выполнять команды на компьютере,
-читать и писать файлы, и даже **править собственный код** и перезапускаться.
+<h1 align="center">🤖 Your First AI</h1>
 
-С этого начинался большой проект Akivis AI — теперь это чистая отправная точка.
+<p align="center">
+  <b>A minimal Telegram bot you can launch in 10 minutes — and hand to your friends.</b><br>
+  It doesn't just chat. It <b>acts</b>: runs commands, reads and writes files,<br>
+  and can even <b>rewrite its own code</b> and restart itself.
+</p>
+
+<p align="center">
+  This is where the <a href="https://akivis.ai">Akivis AI</a> project started — distilled into a clean starting point.
+</p>
 
 ---
 
-## ✨ Что умеет
+## ✨ What it can do
 
-| Возможность | Как попробовать |
+| Capability | Try it |
 |---|---|
-| Общаться с ИИ | «напиши стих про кота» |
-| Выполнять команды | «покажи, сколько места на диске» |
-| Работать с файлами | «создай файл hello.py с программой» |
-| **Править свой код** | «добавь команду /пинг, которая отвечает "понг"» |
-| Генерировать картинки *(опционально)* | «нарисуй кота в космосе» |
-| Помнить между перезапусками | сохраняет в `memory.md` |
+| 💬 Chat with AI | *"write a poem about a cat"* |
+| 🖥️ Run commands | *"show me the free disk space"* |
+| 📁 Work with files | *"create a file hello.py with a program"* |
+| 🔧 **Rewrite its own code** | *"add a /ping command that replies 'pong'"* |
+| 🎨 Generate images *(optional)* | *"draw a cat in space"* |
+| 🧠 Remember across restarts | saves to `memory.md` |
 
-## 🧱 Как это устроено
+## 🧱 How it works
 
 ```
-bot.py    — «кожа»: Telegram-команды и пересылка сообщений
-agent.py  — «мозг»: ИИ-модель + инструменты + цикл «думай → делай»
+bot.py    — the "skin": Telegram commands, forwards messages
+agent.py  — the "brain": LLM + tools + the "think → act" loop
 ```
 
-Агент работает циклом: модель отвечает текстом **или** просит вызвать инструмент
-(`run_shell`, `read_file`, `write_file`, `edit_file`, `restart` …), бот выполняет его
-и снова спрашивает модель — пока не получит финальный ответ.
+The agent runs in a loop: the model replies with text **or** asks to call a tool
+(`run_shell`, `read_file`, `write_file`, `edit_file`, `restart`, …). The bot executes it,
+sends the result back to the model, and repeats until it reaches a final answer.
 
-Под капотом — **Google Gemini** (бесплатно), опционально **DeepSeek** и **kie.ai**.
+Under the hood: **Google Gemini** (free) by default, with optional **DeepSeek** and **kie.ai**.
 
 ---
 
-## 🚀 Быстрый старт
+## 🚀 Quick Start
 
-Нужен **Python 3.10+** (https://python.org, при установке поставь галочку «Add to PATH»).
+> **Prerequisites:** [Python 3.10+](https://python.org) (check **"Add to PATH"** during install on Windows).
 
-### Шаг 1. Токен Telegram
+### 1. Get a Telegram token
 
-1. Открой Telegram, найди бота [@BotFather](https://t.me/BotFather).
-2. Напиши `/newbot`, придумай имя и username (на конце обязательно `bot`).
-3. BotFather пришлёт **токен** — строку вида `123456789:AAH...`. Скопируй её.
+1. Open Telegram and find [@BotFather](https://t.me/BotFather).
+2. Send `/newbot`, pick a display name and a username (must end in `bot`).
+3. BotFather replies with a **token** — a string like `123456789:AAH...`. Copy it.
 
-### Шаг 2. Твой Telegram ID
+### 2. Get your Telegram ID
 
-1. Запусти бота (шаги 4–5 ниже), затем напиши ему `/id` — он покажет твой id.
-2. Либо спроси id у [@userinfobot](https://t.me/userinfobot).
+You'll need your numeric ID to be the bot's owner. Two options:
 
-### Шаг 3. Ключ Gemini (бесплатно, без карты)
+- Launch the bot (steps 4–5 below) and send it `/id` — it will print your ID, **or**
+- Ask [@userinfobot](https://t.me/userinfobot).
 
-1. Открой [Google AI Studio](https://aistudio.google.com/apikey).
-2. Войди в Google-аккаунт (подойдёт обычный Gmail).
-3. Нажми **«Create API key»** → выбери проект (создастся автоматически) → **«Generate API key»**.
-4. Скопируй ключ вида `AIza...`.
-5. На бесплатном тарифе доступна модель `gemini-3.5-flash-lite` — она уже прописана по умолчанию.
+### 3. Get a Gemini API key *(free, no card required)*
 
-> 💡 Если Google в твоём регионе просит карту для «платного тарифа» — не пугайся:
-> **ключ из AI Studio работает без карты**, в `.env` ничего платного не подключается.
+1. Open [Google AI Studio](https://aistudio.google.com/apikey).
+2. Sign in with any Google account (a regular Gmail works).
+3. Click **"Create API key"** → pick a project (it's created automatically) → **"Generate API key"**.
+4. Copy the key (looks like `AIza...`).
+5. The free tier includes `gemini-3.5-flash-lite` — already set as the default model.
 
-### Шаг 4. Файл конфигурации
+> 💡 If Google asks for a card for the *paid* tier — don't worry:
+> **the AI Studio API key works without a card**; nothing paid is enabled in `.env`.
 
-Скопируй шаблон и заполни его:
+### 4. Create your config
 
-- **Windows:** `copy .env.example .env`
-- **macOS/Linux:** `cp .env.example .env`
+Copy the template and fill it in:
 
-Открой `.env` в любом редакторе и впиши минимум три строки:
+```bash
+# Windows
+copy .env.example .env
+
+# macOS / Linux
+cp .env.example .env
+```
+
+Open `.env` in any editor and set at least these three values:
 
 ```ini
-BOT_TOKEN=токен_от_BotFather
-ADMIN_ID=твой_telegram_id
-GEMINI_API_KEY=ключ_из_ai_studio
+BOT_TOKEN=token_from_botfather
+ADMIN_ID=your_telegram_id
+GEMINI_API_KEY=key_from_ai_studio
 ```
 
-### Шаг 5. Запуск
+### 5. Run it
 
-- **Windows:** двойной клик по `start.bat`
-- **macOS/Linux:** `chmod +x start.sh && ./start.sh`
-- или вручную:
+- **Windows:** double-click `start.bat`
+- **macOS / Linux:** `chmod +x start.sh && ./start.sh`
+- **Or manually:**
 
 ```bash
 python -m venv .venv
@@ -88,76 +106,84 @@ pip install -r requirements.txt
 python bot.py
 ```
 
-Готово! Открой своего бота в Telegram и напиши «привет». 🎉
+That's it — open your bot in Telegram and say *"hi"*. 🎉
 
 ---
 
-## 🎛️ Модели
+## 🎛️ Models
 
-| Модель | Настройка в `.env` | Цена |
+| Model | `.env` settings | Cost |
 |---|---|---|
-| **Gemini** (по умолчанию) | `PROVIDER=gemini`, `GEMINI_API_KEY=...` | бесплатно |
-| **DeepSeek** | `PROVIDER=deepseek`, `DEEPSEEK_API_KEY=...` | платно, дёшево |
-| **kie.ai** (картинки) | `KIE_API_KEY=...` | платно (~$0.004 за картинку) |
+| **Gemini** *(default)* | `PROVIDER=gemini`, `GEMINI_API_KEY=...` | free |
+| **DeepSeek** | `PROVIDER=deepseek`, `DEEPSEEK_API_KEY=...` | paid, cheap |
+| **kie.ai** *(images)* | `KIE_API_KEY=...` | paid (~$0.004 / image) |
 
-Ключ **DeepSeek** — на https://platform.deepseek.com (раздел API Keys).
-Ключ **kie.ai** — на https://kie.ai (после регистрации в настройках).
+- **DeepSeek** key — [platform.deepseek.com](https://platform.deepseek.com) → API Keys.
+- **kie.ai** key — [kie.ai](https://kie.ai) → settings after signup.
 
-Переключить модель на лету: `/model deepseek` или `/model gemini`.
+Switch models on the fly: `/model deepseek` or `/model gemini`.
 
 ---
 
-## 🔧 Команды
+## 🔧 Commands
 
-| Команда | Что делает |
+| Command | What it does |
 |---|---|
-| `/help` | справка |
-| `/id` | показать твой Telegram ID |
-| `/model` | показать/сменить модель |
-| `/reset` | очистить историю диалога |
-| `/memory` | показать память бота |
-| `/restart` | перезапустить бота |
+| `/help` | show help |
+| `/id` | show your Telegram ID |
+| `/model` | show / switch the model |
+| `/reset` | clear conversation history |
+| `/memory` | show the bot's memory |
+| `/restart` | restart the bot |
 
 ---
 
-## 🧪 Попробуй магию: бот правит сам себя
+## 🧪 See the magic: the bot rewrites itself
 
-Напиши боту:
+Send this to your bot:
 
-> добавь команду `/пинг`, которая отвечает «понг»
+> add a `/ping` command that replies "pong"
 
-Он сам откроет `bot.py`, добавит команду через `edit_file`, вызовет `restart`
-и перезапустится с новой командой. Через пару секунд `/пинг` заработает.
+It will open `bot.py`, insert the command with `edit_file`, call `restart`,
+and relaunch with the new command. A few seconds later `/ping` just works.
 
 ---
 
-## ⚠️ Важно (безопасность)
+## ⚠️ Security
 
-- Бот слушается **только владельца** (`ADMIN_ID` в `.env`).
-- У него **полный доступ к компьютеру**, на котором запущен. Запускай на своей машине
-  и не выдавай токен/ключи посторонним.
-- `.env` с ключами добавлен в `.gitignore` — не коммить его в публичный репозиторий.
+- The bot only obeys its **owner** (`ADMIN_ID` in `.env`).
+- It has **full access to the machine** it runs on. Run it on your own computer
+  and never share the token or API keys.
+- `.env` is gitignored — never commit real keys to a public repository.
 
-## 📁 Структура
+---
+
+## 📁 Project structure
 
 ```
-bot.py            Telegram-часть и команды
-agent.py          мозг: модель + инструменты + цикл агента
-requirements.txt  зависимости
-.env.example      шаблон настроек (скопируй в .env)
-start.bat/.sh     запуск в один клик
-memory.md         долговременная память (создаётся сама)
-history.json      история диалогов (создаётся сама)
-generated/        сгенерированные картинки (создаётся сама)
+bot.py            Telegram glue and commands
+agent.py          the brain: model + tools + agent loop
+requirements.txt  dependencies
+.env.example      config template (copy to .env)
+start.bat / .sh   one-click launchers
+memory.md         long-term memory (created automatically)
+history.json      conversation history (created automatically)
+generated/        generated images (created automatically)
 ```
 
-## 🛟 Если что-то не работает
+---
 
-- **«Не задан BOT_TOKEN»** — не создан/не заполнен `.env`.
-- **Бот молчит на сообщения** — проверь `ADMIN_ID` (напиши боту `/id`).
-- **«Ошибка модели (429/503)»** — лимит бесплатного Gemini; подожди или поставь `GEMINI_MODEL=gemini-3.5-flash-lite`.
-- **«Ошибка модели (404)»** — модель не существует; проверь имя модели в `.env`.
+## 🛟 Troubleshooting
 
-## 📄 Лицензия
+| Symptom | Fix |
+|---|---|
+| **"BOT_TOKEN is not set"** | `.env` is missing or empty |
+| **Bot ignores your messages** | check `ADMIN_ID` (send the bot `/id`) |
+| **Model error (429 / 503)** | Gemini free-tier limit — wait, or set `GEMINI_MODEL=gemini-3.5-flash-lite` |
+| **Model error (404)** | unknown model — check the model name in `.env` |
 
-MIT — бери, меняй, дари друзьям.
+---
+
+## 📄 License
+
+[MIT](./LICENSE) — take it, change it, share it with friends. © 2026 Ivan Akivis
