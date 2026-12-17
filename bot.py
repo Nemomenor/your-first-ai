@@ -1,9 +1,9 @@
 """
-🤖 Твой первый ИИ — Telegram-бот, который умеет общаться, выполнять команды,
-читать/писать файлы и ПРАВИТЬ СОБСТВЕННЫЙ КОД.
+🤖 Your First AI — a Telegram bot that can chat, run commands,
+read/write files and REWRITE ITS OWN CODE.
 
-Этот файл — «кожа»: Telegram-команды и пересылка сообщений в «мозг» (agent.py).
-Вся логика ИИ живёт в agent.py.
+This file is the "skin": Telegram commands and message forwarding to the
+"brain" (agent.py). All the AI logic lives in agent.py.
 """
 
 import asyncio
@@ -31,7 +31,7 @@ agent.configure(
     DEEPSEEK_MODEL=os.getenv("DEEPSEEK_MODEL", "deepseek-chat").strip(),
     KIE_API_KEY=os.getenv("KIE_API_KEY", "").strip(),
     MAX_STEPS=int(os.getenv("MAX_STEPS", "20") or 20),
-    BOT_NAME=os.getenv("BOT_NAME", "ИИ-агент").strip(),
+    BOT_NAME=os.getenv("BOT_NAME", "AI agent").strip(),
 )
 
 
@@ -40,23 +40,23 @@ def is_admin(user_id):
     return str(user_id) in ids
 
 
-HELP = """🤖 *Твой первый ИИ* — бот, который умеет:
+HELP = """🤖 *Your First AI* — a bot that can:
 
-• общаться с ИИ-моделью
-• выполнять команды в терминале
-• читать и писать файлы
-• **править свой собственный код** и перезапускаться
-• генерировать картинки (если задан ключ kie.ai)
+• chat with an AI model
+• run terminal commands
+• read and write files
+• **rewrite its own code** and restart itself
+• generate images (if a kie.ai key is set)
 
-Просто напиши, что нужно сделать — и он сам разберётся.
+Just tell it what to do — it figures out the rest.
 
-Команды:
-/help — эта справка
-/id — узнать свой Telegram ID (для ADMIN_ID)
-/model — сменить модель (gemini/deepseek)
-/reset — очистить историю диалога
-/memory — показать память
-/restart — перезапустить бота
+Commands:
+/help — this message
+/id — get your Telegram ID (for ADMIN_ID)
+/model — switch model (gemini/deepseek)
+/reset — clear the chat history
+/memory — show the memory
+/restart — restart the bot
 """
 
 
@@ -66,34 +66,34 @@ async def cmd_start(update, context):
 
 async def cmd_id(update, context):
     uid = update.effective_user.id
-    await update.message.reply_text(f"Твой Telegram ID: `{uid}`\n\nВпиши его в ADMIN_ID в файле .env",
+    await update.message.reply_text(f"Your Telegram ID: `{uid}`\n\nPut it into ADMIN_ID in the .env file",
                                     parse_mode="Markdown")
 
 
 async def cmd_reset(update, context):
     agent.clear_history(str(update.effective_chat.id))
-    await update.message.reply_text("История диалога очищена (память memory.md не тронута).")
+    await update.message.reply_text("Chat history cleared (memory.md was left untouched).")
 
 
 async def cmd_memory(update, context):
     mem = agent.read_memory()
-    await update.message.reply_text(mem or "(пусто)")
+    await update.message.reply_text(mem or "(empty)")
 
 
 async def cmd_model(update, context):
     args = context.args or []
     if args and args[0].lower() in ("gemini", "deepseek"):
         agent.PROVIDER = args[0].lower()
-        await update.message.reply_text(f"Переключил на: {agent.PROVIDER}")
+        await update.message.reply_text(f"Switched to: {agent.PROVIDER}")
     else:
-        await update.message.reply_text(f"Сейчас: {agent.PROVIDER}\nСменить: /model gemini или /model deepseek")
+        await update.message.reply_text(f"Current model: {agent.PROVIDER}\nSwitch: /model gemini or /model deepseek")
 
 
 async def cmd_restart(update, context):
     if not is_admin(update.effective_user.id):
-        await update.message.reply_text("⛔ Нет доступа.")
+        await update.message.reply_text("⛔ Access denied.")
         return
-    await update.message.reply_text("♻️ Перезапускаюсь…")
+    await update.message.reply_text("♻️ Restarting…")
     do_restart()
 
 
@@ -101,8 +101,8 @@ async def on_text(update: Update, context):
     uid = update.effective_user.id
     if not is_admin(uid):
         await update.message.reply_text(
-            "⛔ Бот слушается только владельца.\n"
-            "Напиши /id и добавь этот id в ADMIN_ID в файле .env, затем перезапусти бота.")
+            "⛔ The bot only listens to its owner.\n"
+            "Send /id and add that id to ADMIN_ID in the .env file, then restart the bot.")
         return
     text = update.message.text.strip()
     chat_id = update.effective_chat.id
@@ -117,17 +117,17 @@ async def on_text(update: Update, context):
             else:
                 await context.bot.send_document(chat_id, open(path, "rb"))
         except Exception as e:
-            await update.message.reply_text(f"Не смог отправить файл {path}: {e}")
+            await update.message.reply_text(f"Couldn't send file {path}: {e}")
 
-    await update.message.reply_text(reply or "Пустой ответ модели.")
+    await update.message.reply_text(reply or "Empty model response.")
 
     if agent.RESTART_REQUESTED:
-        await update.message.reply_text("♻️ Код изменён — перезапускаюсь…")
+        await update.message.reply_text("♻️ Code changed — restarting…")
         do_restart()
 
 
 def do_restart():
-    """Заменяет текущий процесс на новый запуск bot.py (работает на Windows/macOS/Linux)."""
+    """Replaces the current process with a fresh run of bot.py (works on Windows/macOS/Linux)."""
     python = sys.executable
     script = str(BASE / "bot.py")
     os.execv(python, [python, script])
@@ -135,10 +135,10 @@ def do_restart():
 
 def main():
     if not BOT_TOKEN:
-        print("❌ В .env не задан BOT_TOKEN. Скопируй .env.example в .env и заполни (см. README.md).")
+        print("❌ BOT_TOKEN is not set in .env. Copy .env.example to .env and fill it in (see README.md).")
         sys.exit(1)
     if not ADMIN_ID:
-        print("⚠️ ADMIN_ID не задан — бот будет отвечать всем. Напиши боту /id и впиши id в .env.")
+        print("⚠️ ADMIN_ID is not set — the bot will answer everyone. Send /id to the bot and put it into .env.")
     app = ApplicationBuilder().token(BOT_TOKEN).build()
     app.add_handler(CommandHandler("start", cmd_start))
     app.add_handler(CommandHandler("help", cmd_start))
@@ -148,7 +148,7 @@ def main():
     app.add_handler(CommandHandler("model", cmd_model))
     app.add_handler(CommandHandler("restart", cmd_restart))
     app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, on_text))
-    print(f"🤖 Бот запущен. Модель: {agent.PROVIDER}. Ждём сообщений…")
+    print(f"🤖 Bot started. Model: {agent.PROVIDER}. Waiting for messages…")
     app.run_polling()
 
 

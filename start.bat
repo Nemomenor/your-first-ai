@@ -1,9 +1,9 @@
 @echo off
-rem Запуск бота на Windows: создаёт виртуальное окружение, ставит зависимости и стартует.
+rem Run the bot on Windows: create a virtual environment, install deps and start.
 cd /d "%~dp0"
 
 if not exist ".venv\Scripts\python.exe" (
-    echo Создаю виртуальное окружение...
+    echo Creating virtual environment...
     python -m venv .venv
 )
 

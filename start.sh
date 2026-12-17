@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Запуск бота на Linux/macOS: создаёт виртуальное окружение, ставит зависимости и стартует.
+# Run the bot on Linux/macOS: create a virtual environment, install deps and start.
 cd "$(dirname "$0")"
 
 if [ ! -d ".venv" ]; then
-    echo "Создаю виртуальное окружение..."
+    echo "Creating virtual environment..."
     python3 -m venv .venv
 fi
 

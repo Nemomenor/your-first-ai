@@ -35,7 +35,7 @@ function Read-Value([string]$Name, [string]$Hint) {
     $line = Select-String -Path ".env" -Pattern "^$Name=" | Select-Object -First 1
     $current = ""
     if ($line) { $current = $line.Line.Substring($Name.Length + 1) }
-    $isFilled = $current -and ($current -notmatch "вставь|your_|change_me|^\s*$")
+    $isFilled = $current -and ($current -notmatch "your_token|your_|change_me|^\s*$")
     if ($isFilled) {
         Write-Host "  $Name : already set" -ForegroundColor DarkGray
         return
@@ -91,7 +91,7 @@ Write-Host "[4/4] Starting the bot..." -ForegroundColor Cyan
 $tokenLine = Select-String -Path ".env" -Pattern "^BOT_TOKEN=" | Select-Object -First 1
 $token = ""
 if ($tokenLine) { $token = $tokenLine.Line.Substring(10) }
-if (-not $token -or $token -match "вставь|your_|change_me") {
+if (-not $token -or $token -match "your_token|your_|change_me") {
     Write-Host ""
     Write-Host "  BOT_TOKEN is not set yet." -ForegroundColor Red
     Write-Host "  Open .env, fill in BOT_TOKEN (and ADMIN_ID, GEMINI_API_KEY)," -ForegroundColor Yellow
