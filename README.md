@@ -45,9 +45,57 @@ Under the hood: **Google Gemini** (free) by default, with optional **DeepSeek** 
 
 ---
 
+## 💻 Minimum requirements
+
+This bot is tiny: all the heavy lifting (the model) runs in the cloud, so the machine
+only needs to hold a Python process and the Telegram connection.
+
+| | Minimum | Recommended |
+|---|---|---|
+| **CPU** | any x86-64 / ARM64, 1 core | 2 cores |
+| **RAM** | 256 MB free | 512 MB free |
+| **Disk** | ~150 MB (Python venv + deps) | 500 MB |
+| **OS** | Windows 10/11, macOS 12+, any Linux (Debian/Ubuntu, Fedora, Alpine, Raspberry Pi OS) | same |
+| **Python** | **3.10+** (3.11 or 3.12 recommended) | 3.12 |
+| **Network** | outbound HTTPS to `api.telegram.org` and `generativelanguage.googleapis.com` | — |
+| **GPU** | not needed | — |
+
+> ✅ Runs on a Raspberry Pi 4/5, a $5 VPS, or any old laptop. No GPU, no Docker, no database.
+> The only thing that costs money is the optional paid models (DeepSeek, kie.ai images) —
+> Gemini's free tier needs no card at all.
+
+---
+
 ## 🚀 Quick Start
 
 > **Prerequisites:** [Python 3.10+](https://python.org) (check **"Add to PATH"** during install on Windows) and [Git](https://git-scm.com/downloads).
+
+### ⚡ One-command install (Linux / macOS)
+
+Copy **one line** into a terminal and press Enter — it clones the repo, asks for your
+tokens, installs everything and launches the bot:
+
+```bash
+git clone https://github.com/Nemomenor/your-first-ai.git && cd your-first-ai && chmod +x setup.sh start.sh && ./setup.sh
+```
+
+> On Debian/Ubuntu you may need the venv module once:
+> `sudo apt install -y python3 python3-venv python3-pip`
+
+The script checks your Python version, creates `.env`, asks for `BOT_TOKEN`, `ADMIN_ID`
+and `GEMINI_API_KEY` (paste each and press Enter), installs dependencies into a
+`.venv` and starts the bot. That's the whole setup — no manual steps.
+
+**Running on a server / in the background (Linux):**
+
+```bash
+cd your-first-ai
+nohup ./start.sh > bot.log 2>&1 &      # keeps running after you log out
+tail -f bot.log                        # watch the log
+```
+
+Stop it with `pkill -f "python bot.py"` (or `Ctrl+C` if it runs in the foreground).
+To auto-start on boot, add `./start.sh` to a systemd service or a cron `@reboot` line.
 
 ### ⚡ One-command install (Windows)
 
@@ -184,6 +232,7 @@ agent.py          the brain: model + tools + agent loop
 requirements.txt  dependencies
 .env.example      config template (copy to .env)
 setup.ps1         one-command installer (Windows)
+setup.sh          one-command installer (Linux / macOS)
 start.bat / .sh   one-click launchers
 memory.md         long-term memory (created automatically)
 history.json      conversation history (created automatically)
