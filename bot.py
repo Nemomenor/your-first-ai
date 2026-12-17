@@ -119,11 +119,19 @@ async def on_text(update: Update, context):
         except Exception as e:
             await update.message.reply_text(f"Couldn't send file {path}: {e}")
 
-    await update.message.reply_text(reply or "Empty model response.")
+    await send_reply(update, reply or "Empty model response.")
 
     if agent.RESTART_REQUESTED:
         await update.message.reply_text("♻️ Code changed — restarting…")
         do_restart()
+
+
+async def send_reply(update, text):
+    """Send the agent's reply with Markdown; fall back to plain text if parsing fails."""
+    try:
+        await update.message.reply_text(text, parse_mode="Markdown")
+    except Exception:
+        await update.message.reply_text(text)
 
 
 def do_restart():
